@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lock-In Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="logo-title">LOCK-IN TRACKER</h1>
+        <p class="tagline">Distraction-free deep work timer</p>
+      </div>
+      <div class="summary-badge-container">
+        <span class="summary-label">Total Studied</span>
+        <span id="total-minutes-badge" class="summary-badge">0 min</span>
+      </div>
+    </header>
+
+    <section class="card timer-card" aria-label="Timer Section">
+      <div class="preset-group" role="group" aria-label="Timer presets">
+        <button type="button" class="btn btn-preset active" data-preset-seconds="1500" data-preset-minutes="25">25 min</button>
+        <button type="button" class="btn btn-preset" data-preset-seconds="3000" data-preset-minutes="50">50 min</button>
+        <button type="button" class="btn btn-preset btn-test" data-preset-seconds="5" data-preset-minutes="1">5 sec (Test)</button>
+      </div>
+
+      <div class="tag-selector" aria-label="Subject tagging">
+        <span class="section-label">Focus Tag:</span>
+        <div class="tag-quick-buttons" role="group" aria-label="Quick tags">
+          <button type="button" class="btn btn-tag active" data-tag="Web Dev">Web Dev</button>
+          <button type="button" class="btn btn-tag" data-tag="C++">C++</button>
+          <button type="button" class="btn btn-tag" data-tag="Math">Math</button>
+        </div>
+        <div class="custom-tag-wrapper">
+          <input
+            type="text"
+            id="custom-tag-input"
+            class="tag-input"
+            placeholder="or type custom tag..."
+            maxlength="40"
+            autocomplete="off"
+            aria-label="Custom task tag"
+          />
+        </div>
+      </div>
+
+      <div class="display-container">
+        <time id="timer-display" class="timer-display" aria-live="off">25:00</time>
+      </div>
+
+      <div class="controls-group" role="group" aria-label="Timer controls">
+        <button type="button" id="btn-start" class="btn btn-primary">Start</button>
+        <button type="button" id="btn-pause" class="btn btn-secondary" disabled>Pause</button>
+        <button type="button" id="btn-reset" class="btn btn-tertiary" disabled>Reset</button>
+      </div>
+    </section>
+
+    <section class="card history-card" aria-label="Recent completed sessions">
+      <div class="history-header">
+        <h2 class="history-title">Recent Sessions</h2>
+        <span class="history-subtitle">Saved to Cloud</span>
+      </div>
+      <ul id="session-list" class="session-list" aria-live="polite">
+        <li class="session-item state-msg">Loading sessions...</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
