@@ -201,3 +201,23 @@ body {
   .timer-display { font-size: 3.5rem; }
   .controls-group { grid-template-columns: 1fr; }
 }
+#workspace-input {
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  width: 240px;
+  background-color: #161b26;
+  color: #e2e8f0;
+  border: 1px solid #2d3748;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#workspace-input::placeholder {
+  color: #64748b;
+}
+
+#workspace-input:focus {
+  border-color: #38bdf8;
+}

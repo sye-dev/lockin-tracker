@@ -7,18 +7,21 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
  * Saves a completed focus session to Supabase.
  * @param {string} taskTag - Subject or task name (e.g. 'Web Dev', 'C++', 'Math')
  * @param {number} durationMinutes - Focus duration in minutes
+ * @param {string} [workspaceId='public'] - Private workspace passcode
  * @returns {Promise<Array>} The inserted row data
  */
-export async function saveSession(taskTag, durationMinutes) {
+export async function saveSession(taskTag, durationMinutes, workspaceId = 'public') {
   const cleanTag = (taskTag && taskTag.trim()) || 'General Focus';
   const minutes = Math.max(1, Math.round(durationMinutes));
+  const cleanWorkspace = (workspaceId && workspaceId.trim()) || 'public';
 
   const { data, error } = await supabase
     .from('focus_sessions')
     .insert([
       {
         task_tag: cleanTag,
-        duration_minutes: minutes
+        duration_minutes: minutes,
+        workspace_id: cleanWorkspace
       }
     ])
     .select();
@@ -32,14 +35,18 @@ export async function saveSession(taskTag, durationMinutes) {
 }
 
 /**
- * Fetches recent focus sessions ordered by completion time descending.
+ * Fetches recent focus sessions for a workspace ordered by completion time descending.
+ * @param {string} [workspaceId='public'] - Private workspace passcode
  * @param {number} [limit=50] - Maximum number of sessions to retrieve
  * @returns {Promise<Array>} List of session records
  */
-export async function fetchSessions(limit = 50) {
+export async function fetchSessions(workspaceId = 'public', limit = 50) {
+  const cleanWorkspace = (workspaceId && workspaceId.trim()) || 'public';
+
   const { data, error } = await supabase
     .from('focus_sessions')
     .select('*')
+    .eq('workspace_id', cleanWorkspace)
     .order('completed_at', { ascending: false })
     .limit(limit);
 
