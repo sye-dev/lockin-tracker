@@ -57,3 +57,22 @@ export async function fetchSessions(workspaceId = 'public', limit = 50) {
 
   return data || [];
 }
+
+/**
+ * Deletes a focus session by its UUID from Supabase.
+ * @param {string} id - Primary key UUID of the session row
+ * @returns {Promise<void>}
+ */
+export async function deleteSession(id) {
+  if (!id) throw new Error('Session ID is required');
+
+  const { error } = await supabase
+    .from('focus_sessions')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    console.error('Failed to delete focus session:', error);
+    throw error;
+  }
+}

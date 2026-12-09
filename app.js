@@ -8,7 +8,7 @@ import {
   renderSessionList,
   showToast,
 } from "./ui.js";
-import { saveSession, fetchSessions } from "./supabase.js";
+import { saveSession, fetchSessions, deleteSession } from "./supabase.js";
 
 // Application State
 let activePresetSeconds = 1500;
@@ -198,6 +198,25 @@ function setupEventListeners() {
     resetBtn.addEventListener("click", () => {
       timer.reset();
       renderControls(timer.getState());
+    });
+  }
+
+  // Delete session (event delegation)
+  const sessionList = document.getElementById('session-list');
+  if (sessionList) {
+    sessionList.addEventListener('click', async (e) => {
+      const deleteBtn = e.target.closest('.btn-delete');
+      if (!deleteBtn) return;
+
+      const sessionId = deleteBtn.getAttribute('data-id');
+      try {
+        await deleteSession(sessionId);
+        showToast('Session deleted.', 'info', 2500);
+        await loadHistory();
+      } catch (err) {
+        console.error('Failed to delete session:', err);
+        showToast('Failed to delete session.', 'error', 4000);
+      }
     });
   }
 }

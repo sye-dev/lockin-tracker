@@ -121,6 +121,7 @@ export function renderSessionList(sessions, isLoading = false) {
         </div>
         <div class="session-duration">
           <span class="duration-badge">${mins} min</span>
+          <button type="button" class="btn-delete" data-id="${session.id}" aria-label="Delete session">×</button>
         </div>
       </li>
     `;
